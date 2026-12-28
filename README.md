@@ -1,7 +1,7 @@
 # Meteor Text Fix
 
 > ✨ **项目简介**
-> 「Meteor Text Fix」是一个**独立发布的补丁插件**，面向 Meteor 26.x 汉化插件。
+> 「Meteor Text Fix」是一个**独立发布的补丁插件**，面向 Meteor 26.x+ 汉化插件。
 > 它**不是**任何汉化插件的另一个版本，也**不包含任何具体功能**——没有新增模块、没有翻译内容。
 
 ## 📢 重要声明
@@ -9,6 +9,7 @@
 - 本仓库 **不是** [@dingzhen-vape](https://github.com/dingzhen-vape) 的 [Meteor-I18n-Support-plugin](https://github.com/dingzhen-vape/Meteor-I18n-Support-plugin) / [MeteorCN](https://github.com/dingzhen-vape/MeteorCN) 的 fork 或新版本，请勿混淆；
 - 本插件**只做修复**，不提供汉化、不提供新模块、不提供任何功能，需要配合原版汉化插件一起使用；
 - 翻译内容的版权与维护归原作者所有。
+- （本插件包含AI生成内容）
 
 ## 🚀 安装使用
 
