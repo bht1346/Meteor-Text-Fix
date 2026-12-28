@@ -24,7 +24,7 @@
 
 与原汉化插件一起使用，像其他插件一样放入 `mods` 文件夹即可。
 
-- 发行版本号跟随 Minecraft 版本（如 `1.21.11`），下载与你的 MC 版本号一致的 Release 即可，插件本身全版本通用；
+- 发行版本号跟随 Minecraft 版本：26.x 时代（26.2 / 26.3 / 26.4）用 [`v26.x`](https://github.com/bht1346/Meteor-Text-Fix/releases/tag/v26.x)（已逐版本核验字体结构一致，单 jar 互通）；1.21.x 时代（如 1.21.11）用 [`v1.21.11`](https://github.com/bht1346/Meteor-Text-Fix/releases/tag/v1.21.11)；
 - 与各版本汉化插件**共存**，翻译仍由原插件提供；
 - 全版本通用：不绑定 Minecraft / Meteor 版本号，注入点缺失时静默跳过、不会崩溃；
 - 字节码为 Java 17，Java 17 / 21 / 25 运行时均可加载。
