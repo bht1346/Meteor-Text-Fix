@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "textfix",
+  "version": "${version}",
+  "name": "Meteor 文字显示通用补丁",
+  "description": "全版本通用的 Meteor 汉化文字显示修复补丁：重建精简 CJK 字体图集，修复名称截断、只剩句号、距离/模式/血量不显示等问题。可与各版本汉化插件共存。",
+  "authors": [
+    "yalu"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.yalu.textfix.TextFix"
+    ]
+  },
+  "mixins": [
+    "textfix.mixins.json"
+  ],
+  "custom": {
+    "meteor-client:color": "80,180,255"
+  },
+  "depends": {
+    "fabric-loader": "*",
+    "minecraft": "*",
+    "meteor-client": "*"
+  }
+}

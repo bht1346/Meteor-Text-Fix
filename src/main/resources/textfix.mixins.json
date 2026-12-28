@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "com.yalu.textfix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FontMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
