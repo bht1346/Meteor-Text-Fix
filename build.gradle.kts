@@ -32,11 +32,11 @@ java {
     }
 }
 
-// 全版本通用: 目标字节码 Java 21, 兼容 MC 1.20.x ~ 26.x 的 Java 21 运行时
+// 全版本通用: 目标字节码 Java 17, 覆盖 Java 17/21/25 全部运行时
 // 用 -source/-target 而非 options.release, 避免 Gradle 按目标 21 校验依赖
 // (meteor-client 26.x 元数据声明需要 JVM 25)
 tasks.withType<JavaCompile>().configureEach {
-    options.compilerArgs.addAll(listOf("-source", "21", "-target", "21", "-Xlint:-options"))
+    options.compilerArgs.addAll(listOf("-source", "17", "-target", "17", "-Xlint:-options"))
 }
 
 fun toMinecraftCompat(version: String): String {
