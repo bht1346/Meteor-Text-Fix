@@ -1,24 +1,14 @@
 # Meteor Text Fix
 
 > ✨ **项目简介**
-> 「Meteor Text Fix」是一个**独立发布的修复补丁插件**，用于修复 Meteor 汉化插件普遍存在的中文与数字显示异常。
-> 它**不是**任何汉化插件的另一个版本，也**不包含任何具体功能**——没有新增模块、没有翻译内容，只做显示修复。
+> 「Meteor Text Fix」是一个**独立发布的补丁插件**，面向 Meteor 26.x 汉化插件。
+> 它**不是**任何汉化插件的另一个版本，也**不包含任何具体功能**——没有新增模块、没有翻译内容。
 
 ## 📢 重要声明
 
 - 本仓库 **不是** [@dingzhen-vape](https://github.com/dingzhen-vape) 的 [Meteor-I18n-Support-plugin](https://github.com/dingzhen-vape/Meteor-I18n-Support-plugin) / [MeteorCN](https://github.com/dingzhen-vape/MeteorCN) 的 fork 或新版本，请勿混淆；
 - 本插件**只做修复**，不提供汉化、不提供新模块、不提供任何功能，需要配合原版汉化插件一起使用；
 - 翻译内容的版权与维护归原作者所有。
-
-## 🐞 修复了什么
-
-部分 Meteor 汉化插件在打包中文字体图集时，一次性塞入了两万多个连续汉字码点。在大字号（如名牌使用的 81 号字）下 STB 打包会失败，一旦失败所有字形矩形被清零，表现为：
-
-- 玩家/模块**名称只显示前三两个字**，或只剩一个英文句号「.」；
-- **距离、模式、血量等数字全部不显示**；
-- 大段中文文字直接消失。
-
-本补丁在字体构造完成后用精选码点表（中文标点、GB2312 常用汉字、语言文件全部字符，共 7000+ 码点）重建字体图集，并按图集大小与字号自动降档，保证任何情况下都能正常显示。
 
 ## 🚀 安装使用
 
@@ -43,7 +33,7 @@
 
 ## 🙏 鸣谢
 
-- [@dingzhen-vape](https://github.com/dingzhen-vape)：[Meteor-I18n-Support-plugin](https://github.com/dingzhen-vape/Meteor-I18n-Support-plugin) 等汉化插件的原作者，本补丁修复的正是这些插件的显示问题；
+- [@dingzhen-vape](https://github.com/dingzhen-vape)：[Meteor-I18n-Support-plugin](https://github.com/dingzhen-vape/Meteor-I18n-Support-plugin) 等汉化插件的原作者；
 - Meteor 开发者。
 
 ## 📜 开源协议
