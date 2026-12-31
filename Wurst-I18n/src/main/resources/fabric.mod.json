@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "wurst-i18n",
+  "version": "1.21.1",
+  "name": "Wurst I18n Patch",
+  "description": "独立汉化文本补丁，与 Wurst Client 本体共存",
+  "authors": ["bht1346"],
+  "license": "GPL-3.0-or-later",
+  "environment": "client",
+  "depends": {
+    "fabricloader": ">=0.15.10",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "wurst": "*"
+  },
+  "mixins": [
+    "wursti18n.mixins.json"
+  ]
+}
