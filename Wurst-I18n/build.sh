@@ -16,7 +16,7 @@ JAVAC="${JAVA_HOME:+$JAVA_HOME/bin/}javac"
 rm -rf build/classes
 mkdir -p build/classes
 find src/main/java -name "*.java" > build/sources.txt
-"$JAVAC" --release 21 -cp "build/deps/wurst.jar:build/deps/mixin.jar:build/deps/gson.jar" -d build/classes @build/sources.txt
+"$JAVAC" --release 21 -proc:none -cp "build/deps/wurst.jar:build/deps/mixin.jar:build/deps/gson.jar" -d build/classes @build/sources.txt
 cp -r src/main/resources/. build/classes/
 jar cf build/libs/WurstI18n-1.21.1.jar -C build/classes .
 echo "Built: build/libs/WurstI18n-1.21.1.jar"

@@ -1,6 +1,10 @@
 package com.bht1346.wursti18n.mixin;
 
+import java.lang.reflect.Field;
+import java.util.List;
+
 import com.bht1346.wursti18n.WurstI18n;
+import net.wurstclient.util.text.WLiteralTextContent;
 import net.wurstclient.util.text.WText;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -42,8 +46,42 @@ public abstract class SettingMixin {
         index = 0
     )
     private Object wursti18n$localizeDescription(Object description) {
-        if (!(description instanceof WText)) return description;
-        String cn = WurstI18n.translateDescription(description.toString());
+        if (!(description instanceof WText text)) return description;
+        // WText.translated(...) 的 toString() 依赖 WurstTranslator，而 Setting 构造
+        // 发生在 WurstTranslator 初始化之前，直接 toString() 会 NPE。
+        // 仅处理纯字面量 WText，其余交给 Wurst 官方翻译系统。
+        String literal = literalText(text);
+        if (literal == null) return description;
+        String cn = WurstI18n.translateDescription(literal);
         return cn == null ? description : WText.literal(cn);
+    }
+
+    private static final Field CONTENTS_FIELD = findContentsField();
+
+    private static Field findContentsField() {
+        try {
+            Field field = WText.class.getDeclaredField("contents");
+            field.setAccessible(true);
+            return field;
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
+    }
+
+    /** 仅当 WText 全部由 WLiteralTextContent 组成时返回其文本，否则返回 null。 */
+    private static String literalText(WText text) {
+        if (CONTENTS_FIELD == null) return null;
+        try {
+            Object value = CONTENTS_FIELD.get(text);
+            if (!(value instanceof List<?> parts)) return null;
+            StringBuilder sb = new StringBuilder();
+            for (Object part : parts) {
+                if (!(part instanceof WLiteralTextContent literal)) return null;
+                sb.append(literal.toString());
+            }
+            return sb.toString();
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
     }
 }
