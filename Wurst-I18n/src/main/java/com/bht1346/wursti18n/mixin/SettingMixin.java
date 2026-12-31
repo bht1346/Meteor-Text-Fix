@@ -4,36 +4,44 @@ import com.bht1346.wursti18n.WurstI18n;
 import net.wurstclient.settings.Setting;
 import net.wurstclient.util.text.WText;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 /**
  * Wurst 的所有设置项都经过 Setting 构造函数，名称和描述里的硬编码英文
  * 不经过 WurstTranslator，因此在这里按英文原文映射为中文。
- * 只改文本字段，不触碰渲染、网络或实体逻辑。
+ *
+ * 在构造入口的 Objects.requireNonNull 调用处替换参数：最终由 <init> 自身
+ * 把中文写进 final 字段，既不会触发 IllegalAccessError，也能保证 getName()
+ * 作为设置文件键名与命令名时与界面显示一致。
  */
 @Mixin(Setting.class)
 public abstract class SettingMixin {
-    @Shadow
-    private String name;
+    @ModifyArg(
+        method = "<init>",
+        at = @At(
+            value = "INVOKE",
+            target = "Ljava/util/Objects;requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;",
+            ordinal = 0
+        ),
+        index = 0
+    )
+    private String wursti18n$localizeName(String name) {
+        return WurstI18n.translateName(name);
+    }
 
-    @Shadow
-    private WText description;
-
-    @Inject(method = "<init>", at = @At("RETURN"))
-    private void wursti18n$localize(String name, WText description, CallbackInfo ci) {
-        String cnName = WurstI18n.translateName(this.name);
-        if (cnName != null && !cnName.equals(this.name)) {
-            this.name = cnName;
-        }
-
-        if (this.description != null) {
-            String cnDesc = WurstI18n.translateDescription(this.description.toString());
-            if (cnDesc != null) {
-                this.description = WText.literal(cnDesc);
-            }
-        }
+    @ModifyArg(
+        method = "<init>",
+        at = @At(
+            value = "INVOKE",
+            target = "Ljava/util/Objects;requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;",
+            ordinal = 1
+        ),
+        index = 0
+    )
+    private WText wursti18n$localizeDescription(WText description) {
+        if (description == null) return null;
+        String cn = WurstI18n.translateDescription(description.toString());
+        return cn == null ? description : WText.literal(cn);
     }
 }
